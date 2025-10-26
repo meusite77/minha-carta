@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Mensagem Privada</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root{ --bg:#0b0b0b; --card:#111; --accent:#f7c93a; --text:#fff; }
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background: linear-gradient(180deg,#030303 0%, #090909 100%);
+      color:var(--text); display:flex; align-items:center; justify-content:center;
+      min-height:100vh; padding:20px;
+    }
+    .wrap{
+      width:100%; max-width:540px; background:var(--card); border-radius:12px;
+      border:1px solid rgba(247,201,58,0.12); box-shadow:0 8px 30px rgba(0,0,0,0.6);
+      padding:28px;
+      text-align:center;
+    }
+    h1{ margin:0 0 12px; color:var(--accent); }
+    p.sub{ margin:0 0 22px; color: #ddd; }
+    input[type="password"]{
+      width:100%; padding:12px 14px; border-radius:8px; border:1px solid #222;
+      background:#060606; color:var(--text); box-sizing:border-box; font-size:16px;
+      outline:none; margin-bottom:12px;
+    }
+    button.btn{
+      background:var(--accent); color:#000; border:none; padding:10px 16px;
+      border-radius:8px; font-weight:600; cursor:pointer; width:100%;
+    }
+    .msg{ margin-top:18px; color:#dff0d8; font-size:16px; display:none; text-align:left; }
+    .error{ margin-top:12px; color:#ffb3b3; display:none; }
+    .footer{ margin-top:16px; font-size:13px; color:#aaa; }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-labelledby="title">
+    <h1 id="title">Mensagem Privada 💌</h1>
+    <p class="sub">Digite a data do nosso namoro para ver a mensagem.</p>
+
+    <label for="pass" style="display:none">Senha</label>
+    <input id="pass" type="password" placeholder="ex: 020425" autocomplete="off" />
+
+    <button class="btn" id="openBtn">Abrir Mensagem</button>
+
+    <div class="error" id="err">Senha incorreta. Tente novamente.</div>
+
+    <div class="msg" id="messageDiv" aria-live="polite">
+      <!-- Aqui aparecerá a mensagem depois da senha correta -->
+    </div>
+
+    <div class="footer">Dica: a senha é a nossa data de namoro no formato DDMMYY.</div>
+  </div>
+
+  <script>
+    // ---------- CONFIGURAÇÃO ----------
+    const PASSWORD = "020425"; // senha da data de namoro
+
+    const MESSAGE_HTML = `
+      <h2>Surpresa! ❤️</h2>
+      <p> Meu amor, cada dia ao seu lado é especial. Gosto quando temos recíprocidade no nosso namoro, respeito um pelo outro. Quero ser o melhor namorado, noivo, marido do mundo pra você. Gosto de criar memórias boas no nosso relacionamento. Às vezes você não me compreende, mas tudo que eu preciso de você é seu respeito e carinho. Sabe, me magoou muito algumas atitudes suas. Mas quero dar uma nova página e saber que posso contar com você.</p>
+      <p>Obrigado por cada sorriso, abraço e momento que compartilhamos. 💛</p>
+      <p style="margin-top:12px;"><strong>— Bruno</strong></p>
+    `;
+    // ------------------------------------
+
+    const passInput = document.getElementById("pass");
+    const openBtn = document.getElementById("openBtn");
+    const err = document.getElementById("err");
+    const messageDiv = document.getElementById("messageDiv");
+
+    function showMessage() {
+      messageDiv.innerHTML = MESSAGE_HTML;
+      messageDiv.style.display = "block";
+      err.style.display = "none";
+    }
+
+    function showError() {
+      err.style.display = "block";
+      messageDiv.style.display = "none";
+    }
+
+    openBtn.addEventListener("click", () => {
+      const v = (passInput.value || "").trim();
+      if (!v) { showError(); return; }
+      if (v === PASSWORD) {
+        showMessage();
+      } else {
+        showError();
+      }
+    });
+
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") openBtn.click();
+    });
+
+    passInput.value = "";
+  </script>
+</body>
+</html>
